@@ -34,7 +34,7 @@
     <string name="more_folders_summary">Browse by folder</string>
     <string name="more_downloads_summary">Download music and videos</string>
     <string name="more_explorer">Explorer</string>
-    <string name="more_explorer_summary">Browse this device's files</string>
+    <string name="more_explorer_summary">Browse files on this device</string>
     <string name="more_vault_summary">Your private tracks</string>
     <string name="more_scanner">Scanner</string>
     <string name="more_scanner_summary">Storage and rescanning</string>
