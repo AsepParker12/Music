@@ -38,14 +38,9 @@ private val ProjectLinks = listOf(
     ProjectLink(R.string.about_link_issues, GitHub.ISSUES_URL) { rememberVectorPainter(MusicIcons.BugReport) },
 )
 
-/** Someone Music is by, as About lists them. */
-private class Person(val name: String, val avatarUrl: String, val roleRes: Int, val profileUrl: String)
-
-private val LeadDeveloper = Person(GitHub.OWNER, GitHub.AVATAR_URL, R.string.about_role_lead_developer, GitHub.PROFILE_URL)
-
 /**
- * What Music is and who it is by: the installed build, the project's pages and its libraries' licenses, its
- * developer, and its contributors - kept from last time, and asked for again
+ * What Music is and who it is by: the installed build, the project's pages and its libraries' licenses, and
+ * its contributors - kept from last time, and asked for again
  * whenever the device is online.
  */
 data object AboutScreen : Screen {
@@ -89,12 +84,6 @@ data object AboutScreen : Screen {
 
             SettingsSectionDivider()
 
-            SettingsSection(stringResource(R.string.about_lead_developer)) {
-                PersonItem(LeadDeveloper)
-            }
-
-            SettingsSectionDivider()
-
             SettingsSection(stringResource(R.string.about_contributors)) {
                 SettingsLoadStatus(contributors, onRetry = viewModel.contributors::retry)
                 (contributors as? SettingsLoad.Loaded)?.items?.forEach { contributor ->
@@ -108,16 +97,6 @@ data object AboutScreen : Screen {
             }
         }
     }
-}
-
-@Composable
-private fun PersonItem(person: Person) {
-    SettingsLinkItem(
-        title = person.name,
-        summary = stringResource(person.roleRes),
-        url = person.profileUrl,
-        leadingContent = { SettingsAvatar(person.avatarUrl) },
-    )
 }
 
 /** "github.com/AsepParker12/Music": a link as a row shows it. */

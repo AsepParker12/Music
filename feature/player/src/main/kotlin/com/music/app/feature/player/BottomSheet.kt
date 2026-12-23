@@ -143,13 +143,18 @@ internal fun BottomSheet(
                             .graphicsLayer { alpha = state.collapsedContentAlpha }
                             .then(
                                 if (isCollapsedContentEnabled) {
+                                    // The tap is outside the drag detector, and the drag detector
+                                    // only takes a press no button in the bar has claimed: a press
+                                    // on a button is that button's, so a slight movement while
+                                    // tapping it cannot turn into a sheet drag that cancels the
+                                    // tap and flings the sheet shut again. A drag from the bar
+                                    // itself still reaches the detector first and opens the sheet.
                                     Modifier
-                                        .bottomSheetDraggable(state, onDismiss)
                                         .clickable(
                                             interactionSource = remember { MutableInteractionSource() },
                                             indication = null,
                                             onClick = onCollapsedContentClick ?: state::expandSoft,
-                                        )
+                                        ).bottomSheetDraggable(state, onDismiss, onlyUnclaimedPress = true)
                                 } else {
                                     Modifier
                                 },
@@ -443,10 +448,11 @@ internal fun Modifier.bottomSheetDraggable(
     state: BottomSheetState,
     onDismiss: (() -> Unit)? = null,
     swipeUpSheet: BottomSheetState? = null,
+    onlyUnclaimedPress: Boolean = false,
 ): Modifier =
-    this.pointerInput(state, swipeUpSheet) {
+    this.pointerInput(state, swipeUpSheet, onlyUnclaimedPress) {
         awaitEachGesture {
-            val down = awaitFirstDown(requireUnconsumed = false)
+            val down = awaitFirstDown(requireUnconsumed = onlyUnclaimedPress)
             val slopDrag = awaitSteepDragSlop(down.id, Orientation.Vertical) ?: return@awaitEachGesture
             val sheet = if (slopDrag < 0f && swipeUpSheet != null && state.isExpanded) swipeUpSheet else state
             val velocityTracker = VelocityTracker()
