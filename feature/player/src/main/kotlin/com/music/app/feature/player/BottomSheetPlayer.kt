@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.music.app.core.designsystem.component.LaunchMiniPlayerRise
 import com.music.app.core.designsystem.component.LaunchOrder
 import com.music.app.core.designsystem.component.launchEntrance
