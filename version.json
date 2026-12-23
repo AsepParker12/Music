@@ -1,1 +1,6 @@
-{"apkUrl":"https://github.com/AsepParker12/Music/releases/download/v2.0.0/music-2.0.0-release-universal.apk","notes":"### Changed\n\n- Simpler interface with bottom navigation.\n- Access code removed.\n- Update notifications are on by default.","versionCode":200009000,"versionName":"2.0.0"}
+{
+  "versionCode": 200009000,
+  "versionName": "2.0.0",
+  "apkUrl": "https://github.com/AsepParker12/Music/releases/download/v2.0.0/music-2.0.0-release-universal.apk",
+  "notes": "<h3>Changed</h3><ul><li>Simpler interface: search pill on top, bottom navigation for Songs, Albums, Artists and More, floating mini player and shuffle button.</li><li>Access code removed, the app opens straight to the library.</li><li>Update notifications are on by default, with a Later option.</li><li>Contributors in About lists the original Sona contributors again.</li></ul>"
+}
