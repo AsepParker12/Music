@@ -67,9 +67,10 @@ class UpdateSettings @Inject constructor(
     /**
      * Whether a newer version found as the app opens is shown at once, in its sheet - Khatmah's `autoPrompt`.
      * It governs that sheet and nothing else: updates are still looked for, and checking on the Updates
-     * screen still shows what it finds. Off until asked for: the app updates itself without it.
+     * screen still shows what it finds. On until turned off, so a newer version found as the app opens
+     * is announced in the app rather than only on the Updates screen.
      */
-    val autoPrompt: Setting<Boolean> = cache.setting { it[AUTO_PROMPT] ?: false }
+    val autoPrompt: Setting<Boolean> = cache.setting { it[AUTO_PROMPT] ?: true }
 
     suspend fun setAutoPrompt(enabled: Boolean) {
         dataStore.edit { it[AUTO_PROMPT] = enabled }

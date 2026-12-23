@@ -85,6 +85,9 @@ internal fun BottomSheet(
     isContentDraggable: Boolean = true,
     swipeUpSheet: BottomSheetState? = null,
     isCollapsedContentEnabled: Boolean = true,
+    // Room at the collapsed bar's foot that is not the bar's - a navigation bar beneath it - left
+    // untouchable by the sheet, so what stands there still takes its taps.
+    collapsedContentBottomInset: Dp = 0.dp,
     content: @Composable BoxScope.() -> Unit,
 ) {
     // Material puts a content colour on every surface it draws; this sheet is a Box and draws its own,
@@ -154,7 +157,7 @@ internal fun BottomSheet(
                                     Modifier
                                 },
                             ).fillMaxWidth()
-                            .height(state.collapsedBound),
+                            .height(state.collapsedBound - collapsedContentBottomInset),
                     content = collapsedContent,
                 )
             }

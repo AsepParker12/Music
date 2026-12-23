@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-23
+
+### Changed
+
+- Simpler interface: search pill on top, bottom navigation for Songs, Albums, Artists and More, floating mini player and shuffle button.
+- Access code removed, the app opens straight to the library.
+- Update notifications are on by default, with a Later option.
+- Contributors in About lists the original Sona contributors again.
+
 ## [1.0.0] - 2026-12-23
 
 ### Changed

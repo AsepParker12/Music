@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.Immutable
 import org.json.JSONArray
 
-/** Someone who has contributed to Music's repository - ArchiveTune's `AboutContributor`. */
+/** Someone who has contributed to Sona, the project Music was built from - ArchiveTune's `AboutContributor`. */
 @Immutable
 data class Contributor(
     val login: String,
@@ -13,13 +13,15 @@ data class Contributor(
 )
 
 /**
- * The repository's contributors, bots left out - ArchiveTune's `AboutContributorsRepository`. Kept on the
- * device between asks - see [CachedGitHubResource].
+ * Sona's contributors, bots left out - ArchiveTune's `AboutContributorsRepository`. Music is built from
+ * Sona, so About credits the people who built it, while updates still come from Music's own repository.
+ * Kept on the device between asks - see [CachedGitHubResource]; the cache is named for Sona so a list
+ * kept from Music's repository is never shown in its place.
  */
 object Contributors {
     private const val Limit = 20
 
-    private val resource = CachedGitHubResource("contributors", "/contributors?per_page=$Limit", ::parse)
+    private val resource = CachedGitHubResource("sona_contributors", "/contributors?per_page=$Limit", ::parse, GitHub.SONA_API_URL)
 
     /** The kept contributors, or null when none have been kept. */
     fun cached(context: Context): List<Contributor>? = resource.cached(context)

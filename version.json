@@ -1,6 +1,1 @@
-{
-  "versionCode": 100009000,
-  "versionName": "1.0.0",
-  "apkUrl": "https://github.com/AsepParker12/Music/releases/download/v1.0.0/music-1.0.0-release-universal.apk",
-  "notes": "### Changed\n\n- Bug fixes and improvements."
-}
+{"apkUrl":"https://github.com/AsepParker12/Music/releases/download/v2.0.0/music-2.0.0-release-universal.apk","notes":"### Changed\n\n- Simpler interface with bottom navigation.\n- Access code removed.\n- Update notifications are on by default.","versionCode":200009000,"versionName":"2.0.0"}

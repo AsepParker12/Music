@@ -23,6 +23,12 @@ object GitHub {
 
     internal const val API_URL = "https://api.github.com/repos/$OWNER/$REPOSITORY"
 
+    /**
+     * Sona's API, the project Music was built from: About's contributors are Sona's own, while releases,
+     * commits and updates stay Music's - see [Contributors].
+     */
+    internal const val SONA_API_URL = "https://api.github.com/repos/LhacenMed/Sona"
+
     private const val TIMEOUT_MS = 15_000
 
     /** A response: its status, its body - none for 304 Not Modified - and the ETag to ask with next time. */

@@ -1,7 +1,9 @@
 package com.music.app.feature.update.ui
 
 import android.content.Context
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -81,15 +83,27 @@ fun NewUpdateSheet(
                 )
                 Spacer(Modifier.height(12.dp))
             }
-            Button(
-                onClick = {
-                    dismiss()
-                    onUpdate(selectedApk)
-                },
-                shapes = buttonPressShapes(),
+            Row(
                 modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text(text = stringResource(R.string.update_action))
+                OutlinedButton(
+                    onClick = { dismiss() },
+                    shapes = buttonPressShapes(),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(text = stringResource(R.string.update_later))
+                }
+                Button(
+                    onClick = {
+                        dismiss()
+                        onUpdate(selectedApk)
+                    },
+                    shapes = buttonPressShapes(),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(text = stringResource(R.string.update_action))
+                }
             }
             Spacer(Modifier.height(12.dp))
         }

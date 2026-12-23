@@ -17,6 +17,7 @@ internal class CachedGitHubResource<T>(
     name: String,
     private val path: String,
     private val parse: (String) -> T,
+    private val apiUrl: String = GitHub.API_URL,
 ) {
     private val bodyKey = "${name}_body"
     private val etagKey = "${name}_etag"
@@ -41,7 +42,7 @@ internal class CachedGitHubResource<T>(
         }
 
         val etag = prefs.getString(etagKey, null).takeIf { body != null }
-        val response = runCatchingCancellable { GitHub.get("${GitHub.API_URL}$path", etag) }.getOrNull()
+        val response = runCatchingCancellable { GitHub.get("$apiUrl$path", etag) }.getOrNull()
         return when {
             response?.isNotModified == true && body != null -> {
                 prefs.edit { putLong(checkedAtKey, now) }
