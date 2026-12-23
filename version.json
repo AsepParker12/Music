@@ -1,1 +1,6 @@
-{"versionCode": 200019000, "versionName": "2.0.1", "apkUrl": "https://github.com/AsepParker12/Music/releases/download/v2.0.1/music-2.0.1-release-universal.apk", "notes": "### Changed\n\n- Interface restored to the previous design, with the Music logo beside the title, its entrance animation, and the downloads button beside search."}
+{
+  "versionCode": 200019000,
+  "versionName": "2.0.1",
+  "apkUrl": "https://github.com/AsepParker12/Music/releases/download/v2.0.1/music-2.0.1-release-universal.apk",
+  "notes": "<h3>Changed</h3><ul><li>Interface restored to the previous design, with the Music logo beside the title, its entrance animation, and the downloads button beside search.</li><li>Access code stays removed, update notifications stay on, and Contributors still lists the original Sona contributors.</li></ul>"
+}
