@@ -184,8 +184,6 @@
     <string name="library_play">Play</string>
     <string name="library_shuffle">Shuffle</string>
     <string name="library_search">Search</string>
-    <string name="library_search_hint">Search songs</string>
-    <string name="library_more">More</string>
     <string name="library_no_date">No date</string>
     <string name="library_tracks_title">Tracks</string>
     <string name="library_no_tracks_found">No tracks found</string>

@@ -20,8 +20,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.music.app.core.designsystem.component.LaunchMiniPlayerRise
 import com.music.app.core.designsystem.component.LaunchOrder
 import com.music.app.core.designsystem.component.launchEntrance
@@ -79,7 +77,6 @@ internal fun BottomSheetPlayer(
     onOpenEqualizer: () -> Unit,
     onEditLyrics: ((trackId: Long) -> Unit)?,
     trackOptionsSheet: @Composable (track: Track, onDismissRequest: () -> Unit) -> Unit,
-    bottomBarHeight: Dp = 0.dp,
     modifier: Modifier = Modifier,
     lyricsViewModel: LyricsViewModel = hiltViewModel(),
 ) {
@@ -251,7 +248,6 @@ internal fun BottomSheetPlayer(
         // Faded in by the sheet as it opens, as it is drawn - read here, every frame of a drag would compose the player again.
         backgroundColor = playerStyle.sheetColor(),
         onDismiss = viewModel::onStopAndClearQueue,
-        collapsedContentBottomInset = bottomBarHeight,
         collapsedContent = {
             // The last of the library to arrive as the app opens, rising into place - see LaunchEntrance.
             Box(modifier = Modifier.launchEntrance(LaunchOrder.MINI_PLAYER, rise = LaunchMiniPlayerRise)) {

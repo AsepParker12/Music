@@ -1,8 +1,6 @@
 package com.music.app.core.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 
 /**
  * The player every activity lays over its content.
@@ -18,11 +16,8 @@ import androidx.compose.ui.unit.dp
  *
  * [expandsPlayer] opens the full player over [content] - on its first frame where there is a track to show by
  * then - see [IntentNavigator.arriveAt].
- *
- * [bottomBarHeight] is a bar [content] itself lays along its foot - the library's navigation - which the
- * mini player stands above rather than over, and which a list's end keeps clear of even with no track loaded.
  */
 interface PlayerOverlay {
     @Composable
-    fun Content(isPrivate: Boolean, expandsPlayer: Boolean, bottomBarHeight: Dp = 0.dp, content: @Composable () -> Unit)
+    fun Content(isPrivate: Boolean, expandsPlayer: Boolean, content: @Composable () -> Unit)
 }

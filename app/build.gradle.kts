@@ -66,7 +66,7 @@ sealed class Version(
 val lastStableVersion: Version = Version.Stable(
     versionMajor = 2,
     versionMinor = 0,
-    versionPatch = 0,
+    versionPatch = 1,
 )
 
 /**

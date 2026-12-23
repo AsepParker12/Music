@@ -3,7 +3,6 @@ package com.music.app
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -41,7 +40,7 @@ class MusicPlayerOverlay @Inject constructor(
 ) : PlayerOverlay {
 
     @Composable
-    override fun Content(isPrivate: Boolean, expandsPlayer: Boolean, bottomBarHeight: Dp, content: @Composable () -> Unit) {
+    override fun Content(isPrivate: Boolean, expandsPlayer: Boolean, content: @Composable () -> Unit) {
         val navigator = LocalNavigator.current
         val context = LocalContext.current
         val lifecycleOwner = LocalLifecycleOwner.current
@@ -61,7 +60,6 @@ class MusicPlayerOverlay @Inject constructor(
                 onEditLyrics = null,
                 trackOptionsSheet = { track, onDismissRequest -> VaultTrackOptionsSheet(track, onDismissRequest) },
                 expandsOnOpen = expandsPlayer,
-                bottomBarHeight = bottomBarHeight,
                 content = content,
             )
         } else {
@@ -88,7 +86,6 @@ class MusicPlayerOverlay @Inject constructor(
                     )
                 },
                 expandsOnOpen = expandsPlayer,
-                bottomBarHeight = bottomBarHeight,
                 content = content,
             )
         }

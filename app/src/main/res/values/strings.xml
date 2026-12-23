@@ -20,27 +20,4 @@
     <string name="storage_access_title">Allow access to your files</string>
     <string name="storage_access_message">Music builds your library from the music and videos on this device, and edits, moves and deletes them when you ask it to. Android grants this on its own settings page.</string>
     <string name="storage_access_allow">Allow</string>
-    <!-- The More screen, gathering what the library's navigation leaves out - see MoreScreen -->
-    <string name="more_title">More</string>
-    <string name="more_section_library">Library</string>
-    <string name="more_section_features">Features</string>
-    <string name="more_section_app">App</string>
-    <string name="more_favorites_summary">Tracks you have liked</string>
-    <string name="more_playlists_summary">Your playlists</string>
-    <string name="more_recently_played_summary">What you played lately</string>
-    <string name="more_most_played_summary">What you play most</string>
-    <string name="more_videos_summary">Videos on this device</string>
-    <string name="more_genres_summary">Browse by genre</string>
-    <string name="more_folders_summary">Browse by folder</string>
-    <string name="more_downloads_summary">Download music and videos</string>
-    <string name="more_explorer">Explorer</string>
-    <string name="more_explorer_summary">Browse files on this device</string>
-    <string name="more_vault_summary">Your private tracks</string>
-    <string name="more_scanner">Scanner</string>
-    <string name="more_scanner_summary">Storage and rescanning</string>
-    <string name="more_equalizer_summary">Shape the sound</string>
-    <string name="more_backup_summary">Back up and restore</string>
-    <string name="more_settings_summary">Every setting</string>
-    <string name="more_about_summary">About Music</string>
-    <string name="more_contributors_summary">The people behind Sona</string>
 </resources>
